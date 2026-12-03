@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moldura e Arte – Galeria, Quadros e Molduras</title>
+  <link rel="icon" href="https://molduraearte.com.br/wp-content/uploads/2025/01/LOGO-MOLDURA-E-ARTE-REDONDA-150x150.png" sizes="32x32" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cor-primaria: #18181b;
+      --cor-destaque: #b48a4e;
+      --cor-destaque-hover: #9a723a;
+      --cor-whatsapp: #25d366;
+      --cor-whatsapp-hover: #1ebe5d;
+      --cor-fundo: #faf9f6;
+      --cor-card: #ffffff;
+      --cor-texto: #27272a;
+      --cor-texto-suave: #71717a;
+      --borda: #e4e4e7;
+      --sombra: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .top-bar {
+      background-color: var(--cor-primaria);
+      color: #ffffff;
+      text-align: center;
+      font-size: 0.78rem;
+      padding: 8px 14px;
+      letter-spacing: 0.3px;
+    }
+
+    .top-bar span {
+      color: var(--cor-destaque);
+      font-weight: 600;
+    }
+
+    header {
+      background-color: var(--cor-card);
+      border-bottom: 1px solid var(--borda);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--cor-primaria);
+    }
+
+    .brand img {
+      height: 46px;
+      width: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .brand-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .brand-text small {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.68rem;
+      color: var(--cor-texto-suave);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--cor-primaria);
+      font-weight: 500;
+      font-size: 0.88rem;
+    }
+
+    nav a:hover {
+      color: var(--cor-destaque);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--borda);
+      border-radius: 999px;
+      overflow: hidden;
+      background: #f4f4f5;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--cor-texto);
+    }
+
+    .lang-btn.active {
+      background: var(--cor-primaria);
+      color: #ffffff;
+    }
+
+    .btn-whats-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--cor-whatsapp);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 9px 16px;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+
+    .btn-whats-header:hover {
+      background-color: var(--cor-whatsapp-hover);
+    }
+
+    /* Marca d'água e proteção visual */
+    .artwork-wrapper {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .artwork-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .watermark-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        -30deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 40px,
+        rgba(0, 0, 0, 0.03) 40px,
+        rgba(0, 0, 0, 0.03) 80px
+      );
+    }
+
+    .watermark-text {
+      color: rgba(255, 255, 255, 0.58);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      transform: rotate(-22deg);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    /* Carrossel */
+    .carousel-section {
+      max-width: 1200px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    .carousel-container {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: var(--cor-primaria);
+      box-shadow: var(--sombra);
+      height: 420px;
+    }
+
+    .carousel-slide {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.45s ease;
+    }
+
+    .carousel-slide.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .slide-content {
+      padding: 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: #ffffff;
+      background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+    }
+
+    .slide-tag {
+      color: var(--cor-destaque);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      margin-bottom: 10px;
+    }
+
+    .slide-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .slide-content p {
+      color: #d4d4d8;
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--cor-destaque);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 11px 22px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      width: fit-content;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--cor-destaque-hover);
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(24, 24, 27, 0.72);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      z-index: 10;
+    }
+
+    .carousel-btn.prev { left: 14px; }
+    .carousel-btn.next { right: 14px; }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      border: none;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: var(--cor-destaque);
+      width: 22px;
+      border-radius: 6px;
+    }
+
+    /* Faixa de diferenciais */
+    .benefits-bar {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+
+    .benefits-grid {
+      background: var(--cor-card);
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      text-align: center;
+    }
+
+    .benefit-item strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--cor-primaria);
+    }
+
+    .benefit-item span {
+      font-size: 0.78rem;
+      color: var(--cor-texto-suave);
+    }
+
+    /* Vitrine */
+    .catalog-section {
+      max-width: 1200px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--cor-primaria);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 7px 15px;
+      border-radius: 50px;
+      border: 1px solid var(--borda);
+      background: var(--cor-card);
+      color: var(--cor-texto);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--cor-primaria);
+      color: #ffffff;
+      border-color: var(--cor-primaria);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--cor-card);
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-image {
+      height: 250px;
+      background-color: #f4f4f5;
+      padding: 16px;
+    }
+
+    .product-image .artwork-wrapper {
+      height: 100%;
+      border: 6px solid #18181b;
+    }
+
+    .product-info {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-category {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--cor-destaque);
+      font-weight: 600;
+    }
+
+    .product-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--cor-primaria);
+      margin: 4px 0;
+    }
+
+    .product-artist {
+      font-size: 0.82rem;
+      color: var(--cor-texto);
+      margin-bottom: 6px;
+    }
+
+    .product-specs {
+      font-size: 0.8rem;
+      color: var(--cor-texto-suave);
+      margin-bottom: 12px;
+    }
+
+    .local-price-note {
+      font-size: 0.72rem;
+      color: var(--cor-texto-suave);
+      margin-top: 2px;
+    }
+
+    .product-actions {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid #f4f4f5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .price-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--cor-primaria);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-secondary {
+      background-color: #f4f4f5;
+      color: var(--cor-primaria);
+      border: 1px solid var(--borda);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-buy {
+      background-color: var(--cor-primaria);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-buy:hover {
+      background-color: var(--cor-destaque);
+    }
+
+    /* Seção de QR Code */
+    .qr-section {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .qr-card {
+      background: var(--cor-card);
+      border: 1px solid var(--borda);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--sombra);
+    }
+
+    .qr-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .qr-card p {
+      color: var(--cor-texto-suave);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .qr-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Ficha da Obra */
+    #ficha-quadro-view {
+      display: none;
+      max-width: 1040px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+
+    .ficha-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .ficha-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      background: var(--cor-card);
+      border: 1px solid var(--borda);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--sombra);
+    }
+
+    .ficha-image-box .artwork-wrapper {
+      border-radius: 10px;
+      min-height: 300px;
+      max-height: 420px;
+      border: 8px solid #18181b;
+    }
+
+    .ficha-details h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      color: var(--cor-primaria);
+      margin-bottom: 6px;
+    }
+
+    .ficha-meta {
+      font-size: 0.88rem;
+      color: var(--cor-destaque);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .ficha-story-box {
+      background: #faf9f6;
+      border-left: 3px solid var(--cor-destaque);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+
+    .ficha-story-box h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    .ficha-story-box p {
+      font-size: 0.92rem;
+    }
+
+    .pricing-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .price-option-card {
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      padding: 12px;
+      background: #ffffff;
+    }
+
+    .price-option-card span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--cor-texto-suave);
+    }
+
+    .price-option-card strong {
+      font-size: 1.2rem;
+      color: var(--cor-primaria);
+    }
+
+    /* Página única em branco */
+    #pagina-em-branco-view {
+      display: none;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .blank-canvas-box {
+      background: var(--cor-card);
+      border: 1px dashed #cbd5e1;
+      border-radius: 16px;
+      min-height: 55vh;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .blank-header-info {
+      font-size: 0.78rem;
+      color: var(--cor-texto-suave);
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      max-width: 500px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 24px;
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #f4f4f5;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-top: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--borda);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .btn-checkout-whats {
+      margin-top: 20px;
+      width: 100%;
+      background: var(--cor-whatsapp);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-checkout-whats:hover {
+      background: var(--cor-whatsapp-hover);
+    }
+
+    footer {
+      background-color: var(--cor-primaria);
+      color: #a1a1aa;
+      padding: 36px 20px 22px;
+      margin-top: 52px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #27272a;
+    }
+
+    .footer-grid h4 {
+      color: #ffffff;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .footer-grid p,
+    .footer-grid li {
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+      list-style: none;
+    }
+
+    .footer-grid a {
+      color: #a1a1aa;
+      text-decoration: none;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 18px auto 0;
+      text-align: center;
+      font-size: 0.78rem;
+    }
+
+    @media (max-width: 900px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+      .ficha-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .header-container { padding: 10px 14px; }
+      .brand-text { font-size: 1.1rem; }
+      .btn-whats-header { padding: 8px 12px; font-size: 0.78rem; }
+      .carousel-container { height: auto; }
+      .carousel-slide {
+        position: relative;
+        grid-template-columns: 1fr;
+        display: none;
+      }
+      .carousel-slide.active { display: grid; }
+      .carousel-slide .artwork-wrapper {
+        height: 220px;
+        order: -1;
+      }
+      .slide-content { padding: 24px 18px 42px; }
+      .slide-content h2 { font-size: 1.55rem; }
+      .products-grid { grid-template-columns: 1fr; }
+      .pricing-options { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+
+  <div class="top-bar" id="top-bar-text">
+    Mais de <span>18 anos de experiência</span>
+  </div>
+
+  <header>
+    <div class="header-container">
+      <a class="brand" href="#loja" onclick="voltarParaLoja(event)">
+        <img src="https://molduraearte.com.br/wp-content/uploads/2025/01/LOGO-MOLDURA-E-ARTE-REDONDA.png" alt="Logo Moldura e Arte" />
+        <div class="brand-text">
+          Moldura e Arte
+          <small id="brand-subtitle">Galeria &amp; Molduraria</small>
+        </div>
+      </a>
+
+      <nav>
+        <ul>
+          <li><a href="#destaques" onclick="voltarParaLoja()" id="nav-destaques">Destaques</a></li>
+          <li><a href="#catalogo" onclick="voltarParaLoja()" id="nav-catalogo">Catálogo</a></li>
+          <li><a href="#qrcodes" onclick="voltarParaLoja()" id="nav-qrcodes">QR Codes</a></li>
+          <li><a href="https://molduraearte.com.br/contato/" target="_blank" id="nav-contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" aria-label="Idioma / Language">
+          <button class="lang-btn" data-lang="pt" onclick="definirIdioma('pt', true)">PT</button>
+          <button class="lang-btn" data-lang="en" onclick="definirIdioma('en', true)">EN</button>
+        </div>
+
+        <a class="btn-whats-header" href="https://wa.me/5592985434330" target="_blank" rel="noopener">
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: LOJA PRINCIPAL -->
+  <div id="loja-view">
+    <section id="destaques" class="carousel-section">
+      <div class="carousel-container">
+        <div class="carousel-slide active">
+          <div class="slide-content">
+            <span class="slide-tag" id="s1-tag">Coleção Exclusiva</span>
+            <h2 id="s1-title">Transborde personalidade em cada ambiente</h2>
+            <p id="s1-desc">Obras em Canvas e Papel Fotográfico com acabamento profissional e molduras sob medida.</p>
+            <a href="#catalogo" class="btn-primary" id="s1-btn">Explorar Catálogo</a>
+          </div>
+          <div class="artwork-wrapper">
+            <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=900&q=80" alt="Obra de Arte" draggable="false" />
+            <div class="watermark-overlay"><span class="watermark-text">© Moldura e Arte</span></div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="slide-content">
+            <span class="slide-tag" id="s2-tag">Sob Medida</span>
+            <h2 id="s2-title">Molduras Sob Medida &amp; Paspatur</h2>
+            <p id="s2-desc">Valorize suas memórias, fotografias e telas com opções com ou sem moldura.</p>
+            <a href="https://wa.me/5592985434330" target="_blank" class="btn-primary" id="s2-btn">Solicitar Orçamento</a>
+          </div>
+          <div class="artwork-wrapper">
+            <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=80" alt="Composição de Quadros" draggable="false" />
+            <div class="watermark-overlay"><span class="watermark-text">© Moldura e Arte</span></div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="slide-content">
+            <span class="slide-tag" id="s3-tag">Espelhos &amp; Acabamento</span>
+            <h2 id="s3-title">Espelhos Decorativos e Molduras</h2>
+            <p id="s3-desc">Acabamento refinado e reparos em molduras danificadas com entrega ágil.</p>
+            <a href="#catalogo" class="btn-primary" id="s3-btn">Ver Modelos</a>
+          </div>
+          <div class="artwork-wrapper">
+            <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=900&q=80" alt="Ambiente Decorado" draggable="false" />
+            <div class="watermark-overlay"><span class="watermark-text">© Moldura e Arte</span></div>
+          </div>
+        </div>
+
+        <button class="carousel-btn prev" onclick="mudarSlide(-1)" aria-label="Anterior">&#10094;</button>
+        <button class="carousel-btn next" onclick="mudarSlide(1)" aria-label="Próximo">&#10095;</button>
+
+        <div class="carousel-dots">
+          <button class="dot active" onclick="irParaSlide(0)" aria-label="Slide 1"></button>
+          <button class="dot" onclick="irParaSlide(1)" aria-label="Slide 2"></button>
+          <button class="dot" onclick="irParaSlide(2)" aria-label="Slide 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits-bar">
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <strong id="b1-title">Entrega Rápida</strong>
+          <span id="b1-sub">Produção ágil</span>
+        </div>
+        <div class="benefit-item">
+          <strong id="b2-title">Qualidade Superior</strong>
+          <span id="b2-sub">Canvas e Papel Fotográfico</span>
+        </div>
+        <div class="benefit-item">
+          <strong id="b3-title">+18 Anos de Experiência</strong>
+          <span id="b3-sub">Tradição em molduraria</span>
+        </div>
+        <div class="benefit-item">
+          <strong id="b4-title">Reparos de Molduras</strong>
+          <span id="b4-sub">Restauração cuidadosa</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo" class="catalog-section">
+      <div class="section-header">
+        <h2 id="catalog-title">Acervo &amp; Produtos</h2>
+        <div class="filter-tabs">
+          <button class="filter-btn active" onclick="filtrarProdutos('todos', this)" id="f-todos">Todos</button>
+          <button class="filter-btn" onclick="filtrarProdutos('arte', this)" id="f-arte">Quadros &amp; Artes</button>
+          <button class="filter-btn" onclick="filtrarProdutos('moldura', this)" id="f-moldura">Molduras &amp; Paspatur</button>
+          <button class="filter-btn" onclick="filtrarProdutos('espelho', this)" id="f-espelho">Espelhos</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="products-grid"></div>
+    </section>
+
+    <section id="qrcodes" class="qr-section">
+      <div class="qr-card">
+        <h2 id="qr-section-title">Mais informações</h2>
+        <p id="qr-section-desc">
+        </p>
+        <div class="qr-links" id="qr-links-container"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VIEW 2: FICHA DO QUADRO (QR CODE) -->
+  <section id="ficha-quadro-view">
+    <div class="ficha-topbar">
+      <button class="btn-secondary" onclick="voltarParaLoja()" id="btn-voltar-ficha">&larr; Voltar</button>
+      <span style="font-size: 0.8rem; color: var(--cor-texto-suave);" id="ficha-moeda-aviso">Preço local em BRL (R$) • Sem conversão de moeda</span>
+    </div>
+
+    <div class="ficha-grid">
+      <div class="ficha-image-box">
+        <div class="artwork-wrapper" style="height: 100%; min-height: 300px;">
+          <img id="ficha-img" src="" alt="Obra" draggable="false" />
+          <div class="watermark-overlay"><span class="watermark-text">© Moldura e Arte</span></div>
+        </div>
+      </div>
+
+      <div class="ficha-details">
+        <span class="product-category" id="ficha-codigo">QR ID</span>
+        <h1 id="ficha-titulo">Título da Obra</h1>
+        <div class="ficha-meta" id="ficha-artista-linha">Artista:</div>
+
+        <div class="ficha-story-box">
+          <h3 id="ficha-historia-label">História da Obra</h3>
+          <p id="ficha-historia-texto"></p>
+        </div>
+
+        <div class="pricing-options">
+          <div class="price-option-card">
+            <span id="label-com-moldura">Valor com Moldura</span>
+            <strong id="ficha-preco-com-moldura">R$ 0,00</strong>
+          </div>
+          <div class="price-option-card">
+            <span id="label-sem-moldura">Valor sem Moldura</span>
+            <strong id="ficha-preco-sem-moldura">R$ 0,00</strong>
+          </div>
+        </div>
+        <p class="local-price-note" id="ficha-local-note">* Preço local em Reais (BRL), sem conversão para outras moedas.</p>
+
+        <button class="btn-checkout-whats" onclick="abrirModalDaFicha()">
+          <span id="btn-ficha-whats">Comprar / Personalizar no WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: PÁGINA ÚNICA EM BRANCO -->
+  <section id="pagina-em-branco-view">
+    <div style="margin-bottom: 14px;">
+      <button class="btn-secondary" onclick="voltarParaLoja()" id="btn-voltar-branco">&larr; Voltar</button>
+    </div>
+    <div class="blank-canvas-box">
+      <div class="blank-header-info">
+        <span>Moldura e Arte</span>
+        <span id="blank-slug-id">ID</span>
+      </div>
+      <div id="blank-page-slot" style="min-height: 36vh;"></div>
+      <div></div>
+    </div>
+  </section>
+
+  <!-- MODAL DE COMPRA -->
+  <div class="modal-backdrop" id="modal-compra">
+    <div class="modal-card">
+      <button class="modal-close" onclick="fecharModal()">&times;</button>
+      <span class="product-category" id="modal-categoria">Categoria</span>
+      <h3 id="modal-titulo">Título</h3>
+      <p style="font-size: 0.85rem; color: var(--cor-texto-suave);" id="modal-artista-info"></p>
+      <p class="local-price-note" id="modal-moeda-aviso">Preço local em BRL (R$) • Sem conversão de moeda.</p>
+
+      <div class="form-group">
+        <label for="select-opcao-obra" id="lbl-opcao">Modalidade:</label>
+        <select id="select-opcao-obra" onchange="atualizarResumoModal()">
+          <option value="com_moldura" id="opt-com-moldura">Com Moldura</option>
+          <option value="sem_moldura" id="opt-sem-moldura">Sem Moldura</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="grupo-nome-moldura">
+        <label for="select-nome-moldura" id="lbl-nome-moldura">Nome da Moldura:</label>
+        <select id="select-nome-moldura">
+          <option value="Moldura Imperial Dourada">Moldura Imperial Dourada</option>
+          <option value="Moldura Bauhaus Preta Fosca">Moldura Bauhaus Preta Fosca</option>
+          <option value="Moldura Freijó Natural">Moldura Freijó Natural</option>
+          <option value="Moldura Galeria Branca">Moldura Galeria Branca</option>
+          <option value="Moldura Caixa Alta Cedro">Moldura Caixa Alta Cedro</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="select-tamanho" id="lbl-tamanho">Tamanho:</label>
+        <select id="select-tamanho">
+          <option value="40x60 cm">40 x 60 cm</option>
+          <option value="60x90 cm">60 x 90 cm</option>
+          <option value="80x120 cm">80 x 120 cm</option>
+          <option value="Sob Medida">Sob Medida</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="select-paspatur" id="lbl-paspatur">Paspatur:</label>
+        <select id="select-paspatur">
+          <option value="Sem Paspatur">Sem Paspatur</option>
+          <option value="Paspatur Branco (4 cm)">Paspatur Branco (4 cm)</option>
+          <option value="Paspatur Off-White (4 cm)">Paspatur Off-White (4 cm)</option>
+        </select>
+      </div>
+
+      <button class="btn-checkout-whats" onclick="enviarPedidoWhatsApp()" id="btn-enviar-whats">
+        Enviar Pedido no WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Moldura e Arte</h4>
+        <p id="footer-about">Transformando suas obras de arte e memórias em tesouros visuais há mais de 18 anos.</p>
+      </div>
+      <div>
+        <h4 id="footer-services-title">Serviços</h4>
+        <ul>
+          <li id="srv-1">Molduras e Quadros</li>
+          <li id="srv-2">Espelhos</li>
+          <li id="srv-3">Molduras Sob Medida</li>
+          <li id="srv-4">Canvas e Papel Fotográfico</li>
+          <li id="srv-5">Paspatur e Reparos</li>
+        </ul>
+      </div>
+      <div>
+        <h4 id="footer-contact-title">Atendimento</h4>
+        <ul>
+          <li><a href="https://wa.me/5592985434330" target="_blank">WhatsApp: (92) 98543-4330</a></li>
+          <li><a href="https://molduraearte.com.br/contato/" target="_blank">Contato</a></li>
+          <li><a href="https://molduraearte.com.br/politica-de-privacidade/" target="_blank">Política de Privacidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom" id="footer-bottom-text">
+      &copy; Moldura e Arte – 2027.
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // CADASTRO SIMPLIFICADO DE QR CODES E OBRAS
+    // Para adicionar uma nova obra/moldura, basta copiar um objeto abaixo e
+    // gerar o QR Code apontando para: #obra=codigo-da-obra
+    // Para página única em branco, use: #vazia=codigo-em-branco
+    // =========================================================================
+    const QR_CODIGOS = [
+      {
+        id: 1,
+        slug: "obra-01",
+        titulo: "Composição Abstrata Terracota",
+        artista: "Estúdio Moldura e Arte",
+        categoria: "arte",
+        categoriaLabelPt: "Impressão Canvas",
+        categoriaLabelEn: "Canvas Print",
+        precoComMoldura: "R$ 389,90",
+        precoSemMoldura: "R$ 249,90",
+        molduraPadrao: "Moldura Caixa Alta Cedro",
+        imagem: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=700&q=80",
+        historiaPt: "Obra inspirada em tons terrosos e luz natural para trazer acolhimento e presença visual ao ambiente.",
+        historiaEn: "Artwork inspired by earthy tones and natural light to bring warmth and visual presence to the space."
+      },
+      {
+        id: 2,
+        slug: "obra-02",
+        titulo: "Botânica Minimalista Fine Art",
+        artista: "Atelier Moldura e Arte",
+        categoria: "arte",
+        categoriaLabelPt: "Papel Fotográfico",
+        categoriaLabelEn: "Fine Art Paper",
+        precoComMoldura: "R$ 299,90",
+        precoSemMoldura: "R$ 189,90",
+        molduraPadrao: "Moldura Galeria Branca",
+        imagem: "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=700&q=80",
+        historiaPt: "Estudo botânico de composição leve, ideal para uso com paspatur e molduras clean.",
+        historiaEn: "Clean botanical composition, ideal for passe-partout framing and minimalist interiors."
+      },
+      {
+        id: 3,
+        slug: "moldura-01",
+        titulo: "Moldura Sob Medida & Paspatur",
+        artista: "Oficina Moldura e Arte",
+        categoria: "moldura",
+        categoriaLabelPt: "Sob Medida",
+        categoriaLabelEn: "Custom Framing",
+        precoComMoldura: "R$ 199,90",
+        precoSemMoldura: "R$ 119,90",
+        molduraPadrao: "Moldura Freijó Natural",
+        imagem: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80",
+        historiaPt: "Acabamento sob medida para quadros, fotografias e peças especiais.",
+        historiaEn: "Custom framing finish for artworks, photographs, and special pieces."
+      },
+      {
+        id: 4,
+        slug: "espelho-01",
+        titulo: "Espelho Decorativo Moldurado",
+        artista: "Oficina Moldura e Arte",
+        categoria: "espelho",
+        categoriaLabelPt: "Espelhos",
+        categoriaLabelEn: "Mirrors",
+        precoComMoldura: "R$ 449,90",
+        precoSemMoldura: "R$ 319,90",
+        molduraPadrao: "Moldura Imperial Dourada",
+        imagem: "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=700&q=80",
+        historiaPt: "Espelho com moldura selecionada para ampliar e iluminar ambientes.",
+        historiaEn: "Framed mirror designed to expand and brighten living spaces."
+      }
+    ];
+
+    // Códigos de páginas únicas reservadas em branco para uso futuro via QR Code
+    const PAGINAS_EM_BRANCO = ["qr-001", "qr-002", "qr-003"];
+
+    // 1. Carrossel
+    let slideAtual = 0;
+    const slides = document.querySelectorAll(".carousel-slide");
+    const dots = document.querySelectorAll(".dot");
+
+    function mostrarSlide(index) {
+      if (index >= slides.length) slideAtual = 0;
+      else if (index < 0) slideAtual = slides.length - 1;
+      else slideAtual = index;
+
+      slides.forEach(s => s.classList.remove("active"));
+      dots.forEach(d => d.classList.remove("active"));
+      slides[slideAtual].classList.add("active");
+      dots[slideAtual].classList.add("active");
+    }
+
+    function mudarSlide(dir) { mostrarSlide(slideAtual + dir); }
+    function irParaSlide(idx) { mostrarSlide(idx); }
+    setInterval(() => mudarSlide(1), 6000);
+
+    // 2. Idioma pelo navegador: Português se for PT, caso contrário Inglês
+    function detectarIdiomaNavegador() {
+      const langs = navigator.languages && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || "en"];
+
+      for (const l of langs) {
+        if (l.toLowerCase().startsWith("pt")) return "pt";
+      }
+      return "en";
+    }
+
+    let idiomaAtual = detectarIdiomaNavegador();
+    let filtroAtual = "todos";
+    let obraFichaAtual = null;
+    let produtoSelecionado = null;
+
+    const i18n = {
+      pt: {
+        htmlLang: "pt-BR",
+        topBar: "Mais de <span>18 anos de experiência</span> • Preços locais em BRL (R$) sem conversão de moeda",
+        brandSub: "Galeria & Molduraria",
+        navDestaques: "Destaques",
+        navCatalogo: "Catálogo",
+        navQrcodes: "QR Codes",
+        navContato: "Contato",
+        s1Tag: "Coleção Exclusiva",
+        s1Title: "Transborde personalidade em cada ambiente",
+        s1Desc: "Obras em Canvas e Papel Fotográfico com acabamento profissional e molduras sob medida.",
+        s1Btn: "Explorar Catálogo",
+        s2Tag: "Sob Medida",
+        s2Title: "Molduras Sob Medida & Paspatur",
+        s2Desc: "Valorize suas memórias, fotografias e telas com opções com ou sem moldura.",
+        s2Btn: "Solicitar Orçamento",
+        s3Tag: "Espelhos & Acabamento",
+        s3Title: "Espelhos Decorativos e Molduras",
+        s3Desc: "Acabamento refinado e reparos em molduras danificadas com entrega ágil.",
+        s3Btn: "Ver Modelos",
+        b1Title: "Entrega Rápida",
+        b1Sub: "Produção ágil",
+        b2Title: "Qualidade Superior",
+        b2Sub: "Canvas e Papel Fotográfico",
+        b3Title: "+18 Anos de Experiência",
+        b3Sub: "Tradição em molduraria",
+        b4Title: "Reparos de Molduras",
+        b4Sub: "Restauração cuidadosa",
+        catalogTitle: "Acervo & Produtos",
+        fTodos: "Todos",
+        fArte: "Quadros & Artes",
+        fMoldura: "Molduras & Paspatur",
+        fEspelho: "Espelhos",
+        qrTitle: "Rotas de QR Code e Páginas Únicas",
+        qrDesc: "Adicione novas obras em QR_CODIGOS no script ou abra fichas (#obra=...) e páginas em branco (#vazia=...).",
+        btnFicha: "Ficha",
+        btnComprar: "Comprar",
+        artista: "Artista",
+        comMolduraCurto: "Com moldura",
+        semMolduraCurto: "Sem moldura",
+        precoLocalCurto: "Preço local (BRL) • Sem conversão",
+        voltar: "← Voltar",
+        moedaAviso: "Preço local em BRL (R$) • Sem conversão de moeda",
+        historiaLabel: "História da Obra",
+        valorComMoldura: "Valor com Moldura",
+        valorSemMoldura: "Valor sem Moldura",
+        notaLocalFicha: "* Preço local em Reais (BRL), sem conversão para outras moedas.",
+        btnFichaWhats: "Comprar / Personalizar no WhatsApp",
+        lblOpcao: "Modalidade:",
+        optComMoldura: "Com Moldura",
+        optSemMoldura: "Sem Moldura",
+        lblNomeMoldura: "Nome da Moldura:",
+        lblTamanho: "Tamanho:",
+        lblPaspatur: "Paspatur:",
+        btnEnviarWhats: "Enviar Pedido no WhatsApp",
+        footerAbout: "Transformando suas obras de arte e memórias em tesouros visuais há mais de 18 anos.",
+        footerServicesTitle: "Serviços",
+        srv1: "Molduras e Quadros",
+        srv2: "Espelhos",
+        srv3: "Molduras Sob Medida",
+        srv4: "Canvas e Papel Fotográfico",
+        srv5: "Paspatur e Reparos",
+        footerContactTitle: "Atendimento",
+        footerBottom: "© Moldura e Arte – Preços locais em BRL (R$). Sem conversão de moeda."
+      },
+      en: {
+        htmlLang: "en",
+        topBar: "Over <span>18 years of experience</span> • Local pricing in BRL (R$) with no currency conversion",
+        brandSub: "Gallery & Framing",
+        navDestaques: "Highlights",
+        navCatalogo: "Catalog",
+        navQrcodes: "QR Codes",
+        navContato: "Contact",
+        s1Tag: "Featured Collection",
+        s1Title: "Bring personality to every space",
+        s1Desc: "Canvas and fine art photo prints with custom framing options.",
+        s1Btn: "Explore Catalog",
+        s2Tag: "Custom Framing",
+        s2Title: "Custom Frames & Passe-Partout",
+        s2Desc: "Highlight your memories, photos, and artworks with or without a frame.",
+        s2Btn: "Request Quote",
+        s3Tag: "Mirrors & Finish",
+        s3Title: "Decorative Mirrors & Frames",
+        s3Desc: "Refined finishing and damaged frame repairs with fast turnaround.",
+        s3Btn: "View Models",
+        b1Title: "Fast Delivery",
+        b1Sub: "Agile production",
+        b2Title: "Superior Quality",
+        b2Sub: "Canvas & Photo Paper",
+        b3Title: "18+ Years Experience",
+        b3Sub: "Framing expertise",
+        b4Title: "Frame Repairs",
+        b4Sub: "Careful restoration",
+        catalogTitle: "Collection & Products",
+        fTodos: "All",
+        fArte: "Artworks",
+        fMoldura: "Frames & Passe-Partout",
+        fEspelho: "Mirrors",
+        qrTitle: "QR Code Routes & Blank Pages",
+        qrDesc: "Add new artworks in QR_CODIGOS or open artwork sheets (#obra=...) and blank pages (#vazia=...).",
+        btnFicha: "Details",
+        btnComprar: "Buy",
+        artista: "Artist",
+        comMolduraCurto: "With frame",
+        semMolduraCurto: "Without frame",
+        precoLocalCurto: "Local price (BRL) • No conversion",
+        voltar: "← Back",
+        moedaAviso: "Local price in BRL (R$) • No currency conversion",
+        historiaLabel: "Artwork Story",
+        valorComMoldura: "Price with Frame",
+        valorSemMoldura: "Price without Frame",
+        notaLocalFicha: "* Local price in Brazilian Reais (BRL), no conversion to other currencies.",
+        btnFichaWhats: "Buy / Customize on WhatsApp",
+        lblOpcao: "Option:",
+        optComMoldura: "With Frame",
+        optSemMoldura: "Without Frame",
+        lblNomeMoldura: "Frame Name:",
+        lblTamanho: "Size:",
+        lblPaspatur: "Passe-Partout:",
+        btnEnviarWhats: "Send Order on WhatsApp",
+        footerAbout: "Turning art and memories into visual keepsakes for over 18 years.",
+        footerServicesTitle: "Services",
+        srv1: "Frames & Artworks",
+        srv2: "Mirrors",
+        srv3: "Custom Framing",
+        srv4: "Canvas & Photo Paper",
+        srv5: "Passe-Partout & Repairs",
+        footerContactTitle: "Contact",
+        footerBottom: "© Moldura e Arte – Local pricing in BRL (R$). No currency conversion."
+      }
+    };
+
+    function definirIdioma(lang) {
+      idiomaAtual = lang === "pt" ? "pt" : "en";
+      const t = i18n[idiomaAtual];
+      document.documentElement.lang = t.htmlLang;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === idiomaAtual);
+      });
+
+      document.getElementById("top-bar-text").innerHTML = t.topBar;
+      document.getElementById("brand-subtitle").innerText = t.brandSub;
+      document.getElementById("nav-destaques").innerText = t.navDestaques;
+      document.getElementById("nav-catalogo").innerText = t.navCatalogo;
+      document.getElementById("nav-qrcodes").innerText = t.navQrcodes;
+      document.getElementById("nav-contato").innerText = t.navContato;
+
+      document.getElementById("s1-tag").innerText = t.s1Tag;
+      document.getElementById("s1-title").innerText = t.s1Title;
+      document.getElementById("s1-desc").innerText = t.s1Desc;
+      document.getElementById("s1-btn").innerText = t.s1Btn;
+
+      document.getElementById("s2-tag").innerText = t.s2Tag;
+      document.getElementById("s2-title").innerText = t.s2Title;
+      document.getElementById("s2-desc").innerText = t.s2Desc;
+      document.getElementById("s2-btn").innerText = t.s2Btn;
+
+      document.getElementById("s3-tag").innerText = t.s3Tag;
+      document.getElementById("s3-title").innerText = t.s3Title;
+      document.getElementById("s3-desc").innerText = t.s3Desc;
+      document.getElementById("s3-btn").innerText = t.s3Btn;
+
+      document.getElementById("b1-title").innerText = t.b1Title;
+      document.getElementById("b1-sub").innerText = t.b1Sub;
+      document.getElementById("b2-title").innerText = t.b2Title;
+      document.getElementById("b2-sub").innerText = t.b2Sub;
+      document.getElementById("b3-title").innerText = t.b3Title;
+      document.getElementById("b3-sub").innerText = t.b3Sub;
+      document.getElementById("b4-title").innerText = t.b4Title;
+      document.getElementById("b4-sub").innerText = t.b4Sub;
+
+      document.getElementById("catalog-title").innerText = t.catalogTitle;
+      document.getElementById("f-todos").innerText = t.fTodos;
+      document.getElementById("f-arte").innerText = t.fArte;
+      document.getElementById("f-moldura").innerText = t.fMoldura;
+      document.getElementById("f-espelho").innerText = t.fEspelho;
+
+      document.getElementById("qr-section-title").innerText = t.qrTitle;
+      document.getElementById("qr-section-desc").innerHTML = t.qrDesc;
+
+      document.getElementById("btn-voltar-ficha").innerHTML = t.voltar;
+      document.getElementById("btn-voltar-branco").innerHTML = t.voltar;
+      document.getElementById("ficha-moeda-aviso").innerText = t.moedaAviso;
+      document.getElementById("ficha-historia-label").innerText = t.historiaLabel;
+      document.getElementById("label-com-moldura").innerText = t.valorComMoldura;
+      document.getElementById("label-sem-moldura").innerText = t.valorSemMoldura;
+      document.getElementById("ficha-local-note").innerText = t.notaLocalFicha;
+      document.getElementById("btn-ficha-whats").innerText = t.btnFichaWhats;
+
+      document.getElementById("modal-moeda-aviso").innerText = t.moedaAviso;
+      document.getElementById("lbl-opcao").innerText = t.lblOpcao;
+      document.getElementById("opt-com-moldura").innerText = t.optComMoldura;
+      document.getElementById("opt-sem-moldura").innerText = t.optSemMoldura;
+      document.getElementById("lbl-nome-moldura").innerText = t.lblNomeMoldura;
+      document.getElementById("lbl-tamanho").innerText = t.lblTamanho;
+      document.getElementById("lbl-paspatur").innerText = t.lblPaspatur;
+      document.getElementById("btn-enviar-whats").innerText = t.btnEnviarWhats;
+
+      document.getElementById("footer-about").innerText = t.footerAbout;
+      document.getElementById("footer-services-title").innerText = t.footerServicesTitle;
+      document.getElementById("srv-1").innerText = t.srv1;
+      document.getElementById("srv-2").innerText = t.srv2;
+      document.getElementById("srv-3").innerText = t.srv3;
+      document.getElementById("srv-4").innerText = t.srv4;
+      document.getElementById("srv-5").innerText = t.srv5;
+      document.getElementById("footer-contact-title").innerText = t.footerContactTitle;
+      document.getElementById("footer-bottom-text").innerHTML = t.footerBottom;
+
+      renderizarProdutos(filtroAtual);
+      renderizarLinksQR();
+      if (obraFichaAtual) preencherFicha(obraFichaAtual);
+    }
+
+    // 3. Renderização da Vitrine e Links de QR Code
+    const grid = document.getElementById("products-grid");
+
+    function renderizarProdutos(filtro = "todos") {
+      filtroAtual = filtro;
+      const t = i18n[idiomaAtual];
+      grid.innerHTML = "";
+
+      const lista = filtro === "todos"
+        ? QR_CODIGOS
+        : QR_CODIGOS.filter(item => item.categoria === filtro);
+
+      lista.forEach(item => {
+        const catLabel = idiomaAtual === "pt" ? item.categoriaLabelPt : item.categoriaLabelEn;
+        grid.innerHTML += `
+          <article class="product-card">
+            <div class="product-image">
+              <div class="artwork-wrapper">
+                <img src="${item.imagem}" alt="${item.titulo}" draggable="false" />
+                <div class="watermark-overlay"><span class="watermark-text">© Moldura e Arte</span></div>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-category">${catLabel}</span>
+              <h3 class="product-title">${item.titulo}</h3>
+              <div class="product-artist">${t.artista}: ${item.artista}</div>
+              <p class="product-specs">${t.comMolduraCurto}: ${item.precoComMoldura} • ${t.semMolduraCurto}: ${item.precoSemMoldura}</p>
+              <div class="product-actions">
+                <div>
+                  <span class="price-value">${item.precoComMoldura}</span>
+                  <div class="local-price-note">${t.precoLocalCurto}</div>
+                </div>
+                <div class="btn-group">
+                  <a href="#obra=${item.slug}" class="btn-secondary">${t.btnFicha}</a>
+                  <button class="btn-buy" onclick="abrirModal(${item.id})">${t.btnComprar}</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      });
+    }
+
+    function filtrarProdutos(cat, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderizarProdutos(cat);
+    }
+
+    function renderizarLinksQR() {
+      const container = document.getElementById("qr-links-container");
+      container.innerHTML = "";
+
+      QR_CODIGOS.forEach(item => {
+        container.innerHTML += `<a href="#obra=${item.slug}" class="btn-secondary">#obra=${item.slug}</a>`;
+      });
+
+      PAGINAS_EM_BRANCO.forEach(codigo => {
+        container.innerHTML += `<a href="#vazia=${codigo}" class="btn-secondary">#vazia=${codigo}</a>`;
+      });
+    }
+
+    // 4. Ficha e Rotas (#obra=... e #vazia=...)
+    const lojaView = document.getElementById("loja-view");
+    const fichaView = document.getElementById("ficha-quadro-view");
+    const blankView = document.getElementById("pagina-em-branco-view");
+
+    function preencherFicha(obra) {
+      const t = i18n[idiomaAtual];
+      document.getElementById("ficha-codigo").innerText = `QR • ${obra.slug.toUpperCase()}`;
+      document.getElementById("ficha-titulo").innerText = obra.titulo;
+      document.getElementById("ficha-artista-linha").innerText = `${t.artista}: ${obra.artista}`;
+      document.getElementById("ficha-img").src = obra.imagem;
+      document.getElementById("ficha-img").alt = obra.titulo;
+      document.getElementById("ficha-historia-texto").innerText = idiomaAtual === "pt" ? obra.historiaPt : obra.historiaEn;
+      document.getElementById("ficha-preco-com-moldura").innerText = obra.precoComMoldura;
+      document.getElementById("ficha-preco-sem-moldura").innerText = obra.precoSemMoldura;
+    }
+
+    function voltarParaLoja(event) {
+      if (event) event.preventDefault();
+      if (window.location.hash && (window.location.hash.startsWith("#obra=") || window.location.hash.startsWith("#vazia="))) {
+        history.pushState("", document.title, window.location.pathname + window.location.search);
+      }
+      rotearPagina();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function rotearPagina() {
+      const hash = window.location.hash || "";
+
+      if (hash.startsWith("#obra=")) {
+        const slug = hash.replace("#obra=", "").trim();
+        const obra = QR_CODIGOS.find(p => p.slug === slug) || QR_CODIGOS[0];
+        obraFichaAtual = obra;
+        preencherFicha(obra);
+
+        lojaView.style.display = "none";
+        blankView.style.display = "none";
+        fichaView.style.display = "block";
+        return;
+      }
+
+      if (hash.startsWith("#vazia=")) {
+        const idPagina = hash.replace("#vazia=", "").trim() || "blank";
+        document.getElementById("blank-slug-id").innerText = `ID: ${idPagina}`;
+
+        lojaView.style.display = "none";
+        fichaView.style.display = "none";
+        blankView.style.display = "block";
+        return;
+      }
+
+      obraFichaAtual = null;
+      fichaView.style.display = "none";
+      blankView.style.display = "none";
+      lojaView.style.display = "block";
+    }
+
+    window.addEventListener("hashchange", rotearPagina);
+
+    // 5. Modal e envio do nome da moldura para o WhatsApp
+    const selectOpcao = document.getElementById("select-opcao-obra");
+    const grupoMoldura = document.getElementById("grupo-nome-moldura");
+    const selectNomeMoldura = document.getElementById("select-nome-moldura");
+
+    function atualizarResumoModal() {
+      grupoMoldura.style.display = selectOpcao.value === "com_moldura" ? "block" : "none";
+    }
+
+    function abrirModal(id) {
+      produtoSelecionado = QR_CODIGOS.find(p => p.id === id);
+      if (!produtoSelecionado) return;
+
+      const t = i18n[idiomaAtual];
+      document.getElementById("modal-categoria").innerText =
+        idiomaAtual === "pt" ? produtoSelecionado.categoriaLabelPt : produtoSelecionado.categoriaLabelEn;
+      document.getElementById("modal-titulo").innerText = produtoSelecionado.titulo;
+      document.getElementById("modal-artista-info").innerText =
+        `${t.artista}: ${produtoSelecionado.artista} • ${produtoSelecionado.precoComMoldura} / ${produtoSelecionado.precoSemMoldura}`;
+
+      selectOpcao.value = "com_moldura";
+      if (produtoSelecionado.molduraPadrao) {
+        const existe = Array.from(selectNomeMoldura.options).some(o => o.value === produtoSelecionado.molduraPadrao);
+        if (existe) selectNomeMoldura.value = produtoSelecionado.molduraPadrao;
+      }
+
+      atualizarResumoModal();
+      document.getElementById("modal-compra").classList.add("open");
+    }
+
+    function abrirModalDaFicha() {
+      if (obraFichaAtual) abrirModal(obraFichaAtual.id);
+    }
+
+    function fecharModal() {
+      document.getElementById("modal-compra").classList.remove("open");
+    }
+
+    function enviarPedidoWhatsApp() {
+      if (!produtoSelecionado) return;
+
+      const opcao = selectOpcao.value;
+      const tamanho = document.getElementById("select-tamanho").value;
+      const paspatur = document.getElementById("select-paspatur").value;
+      const nomeMoldura = opcao === "com_moldura" ? selectNomeMoldura.value : "Sem moldura";
+      const valorLocal = opcao === "com_moldura"
+        ? produtoSelecionado.precoComMoldura
+        : produtoSelecionado.precoSemMoldura;
+
+      const msg = idiomaAtual === "pt"
+        ? `Olá, Moldura e Arte! Gostaria de solicitar:\n\n` +
+          `*Obra:* ${produtoSelecionado.titulo}\n` +
+          `*Artista:* ${produtoSelecionado.artista}\n` +
+          `*Modalidade:* ${opcao === "com_moldura" ? "Com Moldura" : "Sem Moldura"}\n` +
+          `*Nome da Moldura:* ${nomeMoldura}\n` +
+          `*Tamanho:* ${tamanho}\n` +
+          `*Paspatur:* ${paspatur}\n` +
+          `*Valor local (BRL):* ${valorLocal}`
+        : `Hello, Moldura e Arte! I would like to inquire about:\n\n` +
+          `*Artwork:* ${produtoSelecionado.titulo}\n` +
+          `*Artist:* ${produtoSelecionado.artista}\n` +
+          `*Option:* ${opcao === "com_moldura" ? "With Frame" : "Without Frame"}\n` +
+          `*Frame Name:* ${nomeMoldura}\n` +
+          `*Size:* ${tamanho}\n` +
+          `*Passe-Partout:* ${paspatur}\n` +
+          `*Local price (BRL):* ${valorLocal}`;
+
+      window.open(`https://wa.me/5592985434330?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    definirIdioma(idiomaAtual);
+    rotearPagina();
+  </script>
+</body>
+</html>
